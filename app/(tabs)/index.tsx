@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import {
-  ActivityIndicator,
   FlatList,
   StyleSheet,
   Text,
@@ -8,7 +7,6 @@ import {
   View,
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { useDatabase } from '../../src/db/useDatabase';
 import { useExpenseStore } from '../../src/store/expenseStore';
 import { Toast } from '../../src/components/Toast';
 import { ExpenseFormModal } from '../../src/components/ExpenseFormModal';
@@ -17,7 +15,6 @@ import type { Route, Expense, ExpenseCreateInput } from '../../src/schema/expens
 import { getTodayString } from '../../src/logic/expense';
 
 export default function HomeScreen() {
-  const { isReady, error: dbError } = useDatabase();
   const { routes, repository, loadRoutes, createExpense } = useExpenseStore();
 
   const [toast, setToast] = useState<{ message: string; onUndo?: () => void } | null>(null);
@@ -112,18 +109,6 @@ export default function HomeScreen() {
       showToast(`エラー: ${String(e)}`);
     }
   };
-
-  if (!isReady) {
-    return (
-      <View style={styles.center}>
-        {dbError ? (
-          <Text style={styles.errorText}>DBエラー: {dbError}</Text>
-        ) : (
-          <ActivityIndicator size="large" />
-        )}
-      </View>
-    );
-  }
 
   // 使用頻度順にソート（useCountが多い順、同数はsortOrder順）
   const sortedRoutes = [...routes].sort((a, b) => {
@@ -230,8 +215,6 @@ function EmptyState() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  errorText: { color: 'red', textAlign: 'center', margin: 16 },
   list: { padding: 16 },
   listHeader: {
     fontSize: 13,
