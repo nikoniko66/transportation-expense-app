@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
 import { SQLiteExpenseRepository } from './sqlite';
-import { LocalStorageExpenseRepository } from './localStorage';
 import { useExpenseStore } from '../store/expenseStore';
 
 export function useDatabase() {
@@ -11,9 +9,7 @@ export function useDatabase() {
   const loadRoutes = useExpenseStore((s) => s.loadRoutes);
 
   useEffect(() => {
-    const repo = Platform.OS === 'web'
-      ? new LocalStorageExpenseRepository()
-      : new SQLiteExpenseRepository();
+    const repo = new SQLiteExpenseRepository();
     repo
       .initialize()
       .then(async () => {

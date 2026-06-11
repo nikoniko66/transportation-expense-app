@@ -1,13 +1,13 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { GestureRoot } from '../src/components/GestureRoot';
 import { useDatabase } from '../src/db/useDatabase';
 
 export default function RootLayout() {
   const { isReady, error } = useDatabase();
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureRoot style={{ flex: 1 }}>
       {!isReady ? (
         <View style={styles.center}>
           {error ? (
@@ -21,7 +21,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
         </Stack>
       )}
-    </GestureHandlerRootView>
+    </GestureRoot>
   );
 }
 
