@@ -19,7 +19,16 @@
       "package": "com.yourname.routepass"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "static",
+      "name": "ルートパス",
+      "shortName": "ルートパス",
+      "description": "定番ルートをワンタップで記録する交通費精算アプリ",
+      "themeColor": "#007AFF",
+      "backgroundColor": "#f5f5f5",
+      "display": "standalone",
+      "startUrl": "/"
     },
     "plugins": [
       "expo-router",
